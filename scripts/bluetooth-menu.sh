@@ -9,6 +9,7 @@
 # =========================================================
 
 source "$(dirname "$(readlink -f "$0")")/lib.sh"
+NOTIFY_APP="Bluetooth"
 
 ICON_SCAN=""
 ICON_OFF=""
@@ -66,21 +67,21 @@ build_entries() {
 
 connect_device() {
     local mac="$1" name="$2" out
-    notify "Bluetooth" "Connecting to $name..."
+    notify "CALLING COMPANION" "Menyambungkan $name..."
     if out=$(timeout 25 bluetoothctl connect "$mac" 2>&1) \
         && [[ "$out" == *"Connection successful"* ]]; then
-        notify "Bluetooth" "Connected to $name"
+        notify "COMPANION JOINED" "$name tersambung"
     else
-        notify "Bluetooth" "Failed to connect to $name"
+        notify "COMPANION NOT FOUND" "Gagal menyambungkan $name"
     fi
 }
 
 pair_device() {
     local mac="$1" name="$2" out
-    notify "Bluetooth" "Pairing with $name..."
+    notify "RECRUITING COMPANION" "Memasangkan $name..."
     out=$(timeout 40 bluetoothctl pair "$mac" 2>&1)
     if [[ "$out" != *"Pairing successful"* ]]; then
-        notify "Bluetooth" "Pairing failed. Try Open Blueman."
+        notify "RECRUIT FAILED" "Gagal memasangkan. Coba Open Blueman."
         return 1
     fi
     bluetoothctl trust "$mac" >/dev/null 2>&1
@@ -113,11 +114,11 @@ main() {
                 ;;
             disconnect)
                 bluetoothctl disconnect "${macs[$idx]}" >/dev/null 2>&1 \
-                    && notify "Bluetooth" "Disconnected from ${names[$idx]}"
+                    && notify "COMPANION LEFT" "${names[$idx]} terputus"
                 return 0
                 ;;
             scan)
-                notify "Bluetooth" "Scanning for 6 seconds..."
+                notify "SEARCHING COMPANIONS" "Mencari perangkat selama 6 detik..."
                 bluetoothctl --timeout 6 scan on >/dev/null 2>&1
                 ;;
             gui)
@@ -126,7 +127,7 @@ main() {
                 ;;
             off)
                 bluetoothctl power off >/dev/null 2>&1
-                notify "Bluetooth" "Turned off"
+                notify "COMPANIONS DISMISSED" "Bluetooth dimatikan"
                 return 0
                 ;;
         esac

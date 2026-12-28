@@ -7,6 +7,7 @@
 # =========================================================
 
 source "$(dirname "$(readlink -f "$0")")/lib.sh"
+NOTIFY_APP="Screenshot"
 
 DIR="$HOME/Pictures/Screenshots"
 mkdir -p "$DIR"
@@ -41,29 +42,29 @@ esac
 case "$choice" in
     "$AREA_COPY")
         grim -g "$geometry" - | wl-copy \
-            && notify "Screenshot copied" "Area copied to clipboard"
+            && notify "ITEM OBTAINED" "Screenshot area disalin ke clipboard"
         ;;
     "$AREA_SAVE")
         file=$(new_file)
         grim -g "$geometry" "$file" \
             && wl-copy < "$file" \
-            && notify "Screenshot saved" "Area captured"
+            && notify "ITEM OBTAINED" "Screenshot area tersimpan"
         ;;
     "$FULL")
         file=$(new_file)
         grim "$file" \
             && wl-copy < "$file" \
-            && notify "Screenshot saved" "Full screen captured"
+            && notify "ITEM OBTAINED" "Screenshot layar penuh tersimpan"
         ;;
     "$WINDOW")
         if [[ -z "$WINDOW_GEOMETRY" ]]; then
-            notify "Screenshot" "No active window"
+            notify "NO TARGET" "Tidak ada jendela aktif"
             exit 0
         fi
         file=$(new_file)
         grim -g "$WINDOW_GEOMETRY" "$file" \
             && wl-copy < "$file" \
-            && notify "Screenshot saved" "Active window captured"
+            && notify "ITEM OBTAINED" "Screenshot jendela tersimpan"
         ;;
     "$ANNOTATE")
         grim -g "$geometry" - | swappy -f -

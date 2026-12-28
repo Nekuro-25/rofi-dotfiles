@@ -14,8 +14,9 @@ LOG_FILE="${XDG_CACHE_HOME:-$HOME/.cache}/rofi-menus.log"
 mkdir -p "$(dirname "$LOG_FILE")"
 
 # notify <judul> [isi]
+# Skrip pemanggil mengisi NOTIFY_APP; ikon & warnanya diatur di mako/config.
 notify() {
-    notify-send -a "Rofi menu" "$1" "${2:-}"
+    notify-send -a "${NOTIFY_APP:-Rofi menu}" "$1" "${2:-}"
 }
 
 # menu <prompt> <jumlah-baris> [argumen rofi tambahan...]
@@ -32,7 +33,7 @@ menu() {
     rc=$?
     # 0 = dipilih, 1 = dibatalkan; selain itu = Rofi gagal
     if (( rc != 0 && rc != 1 )); then
-        notify "Rofi gagal (kode $rc)" "$(tail -n 1 "$LOG_FILE")"
+        notify "QUEST FAILED: Rofi (kode $rc)" "$(tail -n 1 "$LOG_FILE")"
     fi
     [[ -n "$out" ]] && printf '%s\n' "$out"
     return "$rc"

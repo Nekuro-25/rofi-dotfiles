@@ -1,35 +1,44 @@
 #!/usr/bin/env bash
 # =========================================================
-# POWER MENU
-# Konfirmasi Yes/No hanya untuk Shutdown dan Reboot.
+# POWER MENU — "CAMP"
+# Konfirmasi Ya/Belum hanya untuk Shutdown dan Reboot.
 # Hibernate tidak ada: kernel belum punya resume= (lihat README).
 # Keybind: SUPER + X (hypr/keybinds/menus.lua)
 # =========================================================
 
 source "$(dirname "$(readlink -f "$0")")/lib.sh"
 
-SHUTDOWN="  Shutdown"
-REBOOT="  Reboot"
-SUSPEND="  Suspend"
-LOCK="  Lock"
-LOGOUT="  Logout"
+REST="󰌾  Rest  ·  kunci layar"
+SLEEP="󰒲  Sleep  ·  suspend"
+LEAVE="󰍃  Leave Party  ·  logout"
+DEPART="󰑐  Depart Again  ·  reboot"
+HOME_="󰋜  Return Home  ·  matikan"
 
-# confirm <judul>  -> status 0 hanya jika memilih Yes ("No" ada di atas
-# supaya menekan Enter tanpa sengaja tidak mematikan komputer)
+# item <label> <kata kunci>: kata kunci tidak tampil tapi ikut dicari,
+# jadi mengetik "shutdown" atau "lock" tetap menemukan pilihannya.
+item() { printf '%s\0meta\x1f%s\n' "$1" "$2"; }
+
+# confirm <judul> <pertanyaan>  -> status 0 hanya jika memilih Ya ("Belum"
+# ada di atas supaya Enter tanpa sengaja tidak mematikan komputer)
 confirm() {
     local answer
-    answer=$(printf '%s\n%s\n' "No" "Yes" | menu "$1" 2 -mesg "Are you sure?") || return 1
-    [[ "$answer" == "Yes" ]]
+    answer=$(printf '%s\n%s\n' "Belum" "Ya" | menu "$1" 2 -mesg "$2") || return 1
+    [[ "$answer" == "Ya" ]]
 }
 
-choice=$(printf '%s\n' "$SHUTDOWN" "$REBOOT" "$SUSPEND" "$LOCK" "$LOGOUT" \
-    | menu "Power" 5) || exit 0
+choice=$({
+    item "$REST"   "lock"
+    item "$SLEEP"  "tidur"
+    item "$LEAVE"  "keluar"
+    item "$DEPART" "restart"
+    item "$HOME_"  "shutdown poweroff"
+} | menu "󰻝  Camp" 5) || exit 0
 
 case "$choice" in
-    "$SHUTDOWN")  confirm "Shutdown" && systemctl poweroff ;;
-    "$REBOOT")    confirm "Reboot"   && systemctl reboot ;;
-    "$SUSPEND")   systemctl suspend ;;
-    "$LOCK")      loginctl lock-session ;;
+    "$REST")    loginctl lock-session ;;
+    "$SLEEP")   systemctl suspend ;;
     # Hyprland 0.55+ (config Lua): argumen dispatch adalah ekspresi Lua
-    "$LOGOUT")    hyprctl dispatch 'hl.dsp.exit()' ;;
+    "$LEAVE")   hyprctl dispatch 'hl.dsp.exit()' ;;
+    "$DEPART")  confirm "Depart Again" "Yakin mau reboot?" && systemctl reboot ;;
+    "$HOME_")   confirm "Return Home" "Yakin mau mematikan laptop?" && systemctl poweroff ;;
 esac

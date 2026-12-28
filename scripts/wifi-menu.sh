@@ -9,6 +9,7 @@
 # =========================================================
 
 source "$(dirname "$(readlink -f "$0")")/lib.sh"
+NOTIFY_APP="Wi-Fi"
 
 ICON_CHECK=""
 ICON_LOCK=""
@@ -88,11 +89,11 @@ connect_network() {
     local ssid="$1" sec="$2" out pass
 
     if [[ "$sec" == *802.1X* ]]; then
-        notify "Wi-Fi" "Enterprise network: use nmtui"
+        notify "GUILD PASS REQUIRED" "Jaringan enterprise: pakai nmtui"
         return
     fi
 
-    notify "Wi-Fi" "Connecting to $ssid..."
+    notify "CONTACTING GUILD" "Menyambungkan ke $ssid..."
 
     if nmcli -t -f NAME connection show 2>/dev/null | grep -Fxq -- "$ssid"; then
         # profil tersimpan: pakai kata sandi yang sudah ada
@@ -106,9 +107,9 @@ connect_network() {
     fi
 
     if (( $? == 0 )); then
-        notify "Wi-Fi" "Connected to $ssid"
+        notify "GUILD CONNECTED" "Tersambung ke $ssid"
     else
-        notify "Wi-Fi" "Failed: $(head -n1 <<<"$out")"
+        notify "GUILD UNREACHABLE" "Gagal: $(head -n1 <<<"$out")"
     fi
 }
 
@@ -133,13 +134,13 @@ main() {
                 return 0
                 ;;
             rescan)
-                notify "Wi-Fi" "Scanning..."
+                notify "SCOUTING AREA" "Mencari jaringan..."
                 nmcli device wifi rescan >/dev/null 2>&1
                 sleep 3
                 ;;
             disconnect)
                 nmcli device disconnect "$(wifi_device)" >/dev/null 2>&1 \
-                    && notify "Wi-Fi" "Disconnected"
+                    && notify "GUILD DISCONNECTED" "Wi-Fi terputus"
                 return 0
                 ;;
             nmtui)
@@ -148,7 +149,7 @@ main() {
                 ;;
             off)
                 nmcli radio wifi off
-                notify "Wi-Fi" "Turned off"
+                notify "GUILD DISCONNECTED" "Wi-Fi dimatikan"
                 return 0
                 ;;
         esac
