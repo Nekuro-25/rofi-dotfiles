@@ -19,22 +19,22 @@ window {
     children:         [ "frame" ];
 }
 
-/* Bingkai: gradien azure -> biru es, setebal padding (= border gradien).
+/* Bingkai: gradien ungu -> biru es, setebal padding (= border gradien).
  * Rofi tidak mendukung border-color gradien, jadi gradiennya digambar
  * di bingkai dan panel diletakkan di dalamnya.
  * Warna harus literal (tidak bisa memakai @variabel di sini). */
 frame {
     expand:           false;
     padding:          1px;
-    border-radius:    2px;
-    background-image: linear-gradient(45, #5d80e4, #a8c4ff);
+    border-radius:    12px;
+    background-image: linear-gradient(45, #8b78dc, #a8c4ff);
     children:         [ "mainbox" ];
 }
 
 mainbox {
     padding:          14px;
     spacing:          10px;
-    border-radius:    2px;
+    border-radius:    11px;
     background-color: @bg;
     children:         [ "inputbar", "message", "listview" ];
 }
@@ -42,7 +42,7 @@ mainbox {
 inputbar {
     padding:          10px 12px;
     spacing:          10px;
-    border-radius:    2px;
+    border-radius:    8px;
     background-color: @bg-input;
     children:         [ "prompt", "entry" ];
 }
@@ -61,7 +61,7 @@ entry {
 
 message {
     padding:          8px 12px;
-    border-radius:    2px;
+    border-radius:    8px;
     background-color: @bg-input;
 }
 
@@ -81,7 +81,7 @@ listview {
 element {
     padding:          8px 10px;
     spacing:          12px;
-    border-radius:    2px;
+    border-radius:    8px;
 }
 
 element normal.normal,

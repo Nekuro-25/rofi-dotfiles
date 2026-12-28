@@ -10,7 +10,7 @@
     bg:        #141d48d1;   /* panel kaca: 82% opak */
     bg-solid:  #141d48;
     bg-input:  #0d143399;
-    sel:       #5d80e42e;   /* latar item terpilih (azure 18%) */
+    sel:       #8b78dc40;   /* latar item terpilih (ungu 25%) */
 
     fg:        #dbe6ff;
     fg-muted:  #9aabe0;
